@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FOCO — treino guiado por ciência</title>
+  <meta name="description" content="Monte seu treino de academia com base em estudos: 3 modos (Leve, Manter a Saúde e Brutalkill), animação de cada exercício, cronômetro e progresso.">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FOCO">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/estilo.css?v=4">
+</head>
+<body data-modo="saude">
+  <header class="topo" id="topo"></header>
+  <main id="tela" tabindex="-1"></main>
+  <nav class="abas" id="abas" aria-label="Navegação principal"></nav>
+  <div class="modal" id="modal"></div>
+  <div class="foco" id="foco" role="dialog" aria-modal="true" aria-label="Treino em andamento"></div>
+  <noscript><p style="padding:20px">O FOCO precisa de JavaScript ativado.</p></noscript>
+  <script src="js/boneco.js?v=4"></script>
+  <script src="js/exercicios.js?v=4"></script>
+  <script src="js/referencias.js?v=4"></script>
+  <script src="js/programa.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>

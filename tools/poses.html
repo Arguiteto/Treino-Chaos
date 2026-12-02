@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>poses</title>
+<link rel="stylesheet" href="../css/estilo.css?v=4">
+<style>
+body{padding:8px;background:#0b0d10}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.c{background:#11151a;border:1px solid #2a313c;border-radius:8px;padding:4px}
+.c .boneco-svg{width:100%;height:auto;aspect-ratio:6/5}
+.c p{margin:0;font:600 11px/1.2 system-ui;color:#a6b0bd}
+</style></head>
+<body data-modo="brutal">
+<div class="g" id="g"></div>
+<script src="../js/boneco.js?v=4"></script>
+<script src="../js/exercicios.js?v=4"></script>
+<script>
+const q = new URLSearchParams(location.search);
+const so = q.get('ex');
+const g = document.getElementById('g');
+if (q.get('cols')) g.style.gridTemplateColumns = 'repeat(' + q.get('cols') + ',1fr)';
+EXERCICIOS.filter(e => !so || so.split(',').includes(e.id)).forEach(ex => {
+  Object.keys(ex.anim.poses).forEach(nome => {
+    const c = document.createElement('div'); c.className = 'c';
+    const p = document.createElement('p'); p.textContent = ex.id + ' · ' + nome;
+    c.appendChild(p); g.appendChild(c);
+    const b = new Boneco(c, ex, {});
+    b.desenhar(b.poses[nome]);
+  });
+});
+</script>
+</body></html>
